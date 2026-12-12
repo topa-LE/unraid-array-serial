@@ -138,13 +138,38 @@ Eine bereits vorhandene gültige Baseline wird vom Installations-Orchestrator **
 
 ## 🧬 Unterstützte persistente Identitätsquellen
 
-| Quelle | Bedeutung | Baseline-fähig |
-|---|---|---:|
-| `ATA` | direkte ATA/SATA-Hardwareidentität | Ja |
-| `USB_SAT` | ATA/SAT-Identität hinter USB-SATA | Ja |
-| `NVME` | native NVMe-Hardwareidentität | Ja |
-| `CACHE` | vorher verifizierter Fallback | Nein |
-| `FLASH` | separater Unraid-Bootstick-Pfad | Separate Behandlung |
+<table width="837">
+<tr>
+<th width="160" align="left">Quelle</th>
+<th width="457" align="left">Bedeutung</th>
+<th width="220" align="right">Baseline-fähig</th>
+</tr>
+<tr>
+<td width="160" align="left"><code>ATA</code></td>
+<td width="457" align="left">direkte ATA/SATA-Hardwareidentität</td>
+<td width="220" align="right">Ja</td>
+</tr>
+<tr>
+<td width="160" align="left"><code>USB_SAT</code></td>
+<td width="457" align="left">ATA/SAT-Identität hinter USB-SATA</td>
+<td width="220" align="right">Ja</td>
+</tr>
+<tr>
+<td width="160" align="left"><code>NVME</code></td>
+<td width="457" align="left">native NVMe-Hardwareidentität</td>
+<td width="220" align="right">Ja</td>
+</tr>
+<tr>
+<td width="160" align="left"><code>CACHE</code></td>
+<td width="457" align="left">vorher verifizierter Fallback</td>
+<td width="220" align="right">Nein</td>
+</tr>
+<tr>
+<td width="160" align="left"><code>FLASH</code></td>
+<td width="457" align="left">separater Unraid-Bootstick-Pfad</td>
+<td width="220" align="right">Separate Behandlung</td>
+</tr>
+</table>
 
 `CACHE` ist bewusst nicht für die persistente Identity-Baseline zugelassen.
 
@@ -158,13 +183,32 @@ Mehr dazu:
 
 ## ⚙️ Udev-Regeln
 
-| Regel | Aufgabe |
-|---|---|
-| `59-array-serial.rules` | autorisierte Whole-Disk-Identitäten für SATA/ATA, USB-SATA und NVMe |
-| `61-array-serial-nvme.rules` | erneute NVMe-Normalisierung nach der systemweiten Regel 60 |
-| `62-array-serial-partitions.rules` | stabile Identität für Partitionen |
-| `63-array-serial-nvme-links.rules` | zusätzliche stabile NVMe-by-id-Links |
-| `64-array-serial-flash.rules` | isolierte Identität des Unraid-Bootsticks |
+<table width="837">
+<tr>
+<th width="261" align="left">Regel</th>
+<th width="576" align="left">Aufgabe</th>
+</tr>
+<tr>
+<td width="261" align="left"><code>59-array-serial.rules</code></td>
+<td width="576" align="left">autorisierte Whole-Disk-Identitäten für SATA/ATA, USB-SATA und NVMe</td>
+</tr>
+<tr>
+<td width="261" align="left"><code>61-array-serial-nvme.rules</code></td>
+<td width="576" align="left">erneute NVMe-Normalisierung nach der systemweiten Regel 60</td>
+</tr>
+<tr>
+<td width="261" align="left"><code>62-array-serial-partitions.rules</code></td>
+<td width="576" align="left">stabile Identität für Partitionen</td>
+</tr>
+<tr>
+<td width="261" align="left"><code>63-array-serial-nvme-links.rules</code></td>
+<td width="576" align="left">zusätzliche stabile NVMe-by-id-Links</td>
+</tr>
+<tr>
+<td width="261" align="left"><code>64-array-serial-flash.rules</code></td>
+<td width="576" align="left">isolierte Identität des Unraid-Bootsticks</td>
+</tr>
+</table>
 
 Die Regeln werden aus der persistenten Projektinstallation bei jedem Boot wieder in das Unraid-Laufzeitsystem eingebracht.
 
@@ -245,16 +289,48 @@ Die vollständige Anleitung befindet sich unter:
 
 ## 📚 Dokumentation
 
-| Dokument | Inhalt |
-|---|---|
-| [Architektur](docs/ARCHITECTURE.md) | Komponenten, Sicherheitsgrenzen und Datenfluss |
-| [Installation](docs/INSTALLATION.md) | Installation, Update und Reboot-Kontrolle |
-| [Identity-Modell](docs/IDENTITY-MODEL.md) | Hardwareidentität, Projekt-ID und Baseline |
-| [Flash-ID](docs/FLASH-ID.md) | separater Identitätspfad des Bootsticks |
-| [Migration](docs/MIGRATION.md) | Array- und Pool-ID-Migration |
-| [Recovery](docs/RECOVERY.md) | Fehlerfälle, Backups und Wiederherstellung |
-| [Historie](docs/HISTORY.md) | Entwicklung und wichtige Meilensteine |
-| [Entwicklungsprotokoll](docs/ARRAY-ID-MIGRATION-DEVELOPMENT.md) | historische technische Untersuchungen und Entwicklungstests |
+<table width="837">
+<tr>
+<th width="261" align="left">Dokument</th>
+<th width="576" align="left">Inhalt</th>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/ARCHITECTURE.md">Architektur</a></td>
+<td width="576" align="left">Komponenten, Sicherheitsgrenzen und Datenfluss</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/INSTALLATION.md">Installation</a></td>
+<td width="576" align="left">Installation, Update und Reboot-Kontrolle</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/IDENTITY-MODEL.md">Identity-Modell</a></td>
+<td width="576" align="left">Hardwareidentität, Projekt-ID und Baseline</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/FLASH-ID.md">Flash-ID</a></td>
+<td width="576" align="left">separater Identitätspfad des Bootsticks</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/MIGRATION.md">Migration</a></td>
+<td width="576" align="left">Array- und Pool-ID-Migration</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/RECOVERY.md">Recovery</a></td>
+<td width="576" align="left">Fehlerfälle, Backups und Wiederherstellung</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/HISTORY.md">Historie</a></td>
+<td width="576" align="left">Entwicklung und wichtige Meilensteine</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/ARRAY-ID-MIGRATION-DEVELOPMENT.md">Entwicklungsprotokoll</a></td>
+<td width="576" align="left">historische technische Untersuchungen und Entwicklungstests</td>
+</tr>
+<tr>
+<td width="261" align="left"><a href="docs/ARRAY-POOL-MIGRATION.md">Array- und Pool-Migration (EN)</a></td>
+<td width="576" align="left">Erweiterter Migrationsablauf, MD-Runtime, Transaktionssicherheit und Abschlussprüfung</td>
+</tr>
+</table>
 
 ---
 
