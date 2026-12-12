@@ -8,3 +8,6 @@
 *.pre-*
 
 *.old
+
+# Local development tests
+/tests/
