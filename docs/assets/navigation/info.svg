@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="279" height="118" viewBox="0 0 279 118">
+<title>Weitere Informationen</title>
+<rect x="1" y="1" width="277" height="116"
+ rx="12" fill="#282F38" stroke="#41464E"
+ stroke-width="1.5"/>
+<g transform="translate(121.5 13) scale(1.5)"
+ fill="none" stroke="#528BC4" stroke-width="1.7"
+ stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/>
+</g>
+<text x="139.5" y="76" text-anchor="middle"
+ font-family="Arial, Helvetica, sans-serif"
+ font-size="16" font-weight="600" fill="#79B8FF">
+Weitere Informationen</text>
+<text x="139.5" y="98" text-anchor="middle"
+ font-family="Arial, Helvetica, sans-serif"
+ font-size="12" fill="#AAB6C4">
+Support &amp; Ressourcen</text>
+</svg>

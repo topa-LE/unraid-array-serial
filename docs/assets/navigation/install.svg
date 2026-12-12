@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="279" height="118" viewBox="0 0 279 118">
+<title>Installation</title>
+<rect x="1" y="1" width="277" height="116"
+ rx="12" fill="#282F38" stroke="#41464E"
+ stroke-width="1.5"/>
+<g transform="translate(121.5 13) scale(1.5)"
+ fill="none" stroke="#E6A34B" stroke-width="1.7"
+ stroke-linecap="round" stroke-linejoin="round">
+<path d="m3 7 9-5 9 5v10l-9 5-9-5z"/><path d="m3 7 9 5 9-5M12 12v10M7 4l10 6"/>
+</g>
+<text x="139.5" y="76" text-anchor="middle"
+ font-family="Arial, Helvetica, sans-serif"
+ font-size="16" font-weight="600" fill="#79B8FF">
+Installation</text>
+<text x="139.5" y="98" text-anchor="middle"
+ font-family="Arial, Helvetica, sans-serif"
+ font-size="12" fill="#AAB6C4">
+Bootstrap &amp; Setup</text>
+</svg>

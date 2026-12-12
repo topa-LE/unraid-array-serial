@@ -28,19 +28,30 @@ Das Projekt enthält zusätzlich einen getrennten Identitätspfad für den Unrai
 
 ---
 
-## 📑 Inhaltsverzeichnis
+## 🧭 Projekt-Navigation
 
-- [Projektstatus](#-projektstatus)
-- [Ziel des Projekts](#-ziel-des-projekts)
-- [Sicherheitsprinzip](#-sicherheitsprinzip)
-- [Identitätsquellen](#-unterstützte-persistente-identitätsquellen)
-- [Udev-Regeln](#-udev-regeln)
-- [Boot-Ablauf](#-boot-ablauf)
-- [Installation](#-installation)
-- [Dokumentation](#-dokumentation)
-- [Repository-Struktur](#-repository-struktur)
-- [Migrationen](#-wichtiger-hinweis-zu-migrationen)
-- [Getestete Referenz](#-getestete-referenz)
+<table width="837">
+<tr>
+<td width="279" align="center"><a href="#-projektstatus"><img src="docs/assets/navigation/status.svg" width="279" alt="Projektstatus"/></a></td>
+<td width="279" align="center"><a href="#-ziel-des-projekts"><img src="docs/assets/navigation/target.svg" width="279" alt="Projektziel"/></a></td>
+<td width="279" align="center"><a href="#-sicherheitsprinzip"><img src="docs/assets/navigation/security.svg" width="279" alt="Sicherheit"/></a></td>
+</tr>
+<tr>
+<td width="279" align="center"><a href="#-unterstützte-persistente-identitätsquellen"><img src="docs/assets/navigation/identity.svg" width="279" alt="Identitätsquellen"/></a></td>
+<td width="279" align="center"><a href="#-udev-regeln"><img src="docs/assets/navigation/udev.svg" width="279" alt="Udev-Regeln"/></a></td>
+<td width="279" align="center"><a href="#-boot-ablauf"><img src="docs/assets/navigation/boot.svg" width="279" alt="Boot-Ablauf"/></a></td>
+</tr>
+<tr>
+<td width="279" align="center"><a href="#-installation"><img src="docs/assets/navigation/install.svg" width="279" alt="Installation"/></a></td>
+<td width="279" align="center"><a href="#-dokumentation"><img src="docs/assets/navigation/docs.svg" width="279" alt="Dokumentation"/></a></td>
+<td width="279" align="center"><a href="#-repository-struktur"><img src="docs/assets/navigation/repository.svg" width="279" alt="Repository"/></a></td>
+</tr>
+<tr>
+<td width="279" align="center"><a href="#-wichtiger-hinweis-zu-migrationen"><img src="docs/assets/navigation/migration.svg" width="279" alt="Migrationen"/></a></td>
+<td width="279" align="center"><a href="#-getestete-referenz"><img src="docs/assets/navigation/reference.svg" width="279" alt="Referenzsysteme"/></a></td>
+<td width="279" align="center"><a href="#-weiterführende-informationen"><img src="docs/assets/navigation/info.svg" width="279" alt="Weitere Informationen"/></a></td>
+</tr>
+</table>
 
 ---
 
