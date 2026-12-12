@@ -428,6 +428,35 @@ Die historische Datei [ARRAY-ID-MIGRATION-DEVELOPMENT.md](docs/ARRAY-ID-MIGRATIO
 
 ---
 
+## 🔄 Update-Prozedur
+
+Bestehende Installationen können direkt auf dem Unraid-Server
+als root aktualisiert werden:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/topa-LE/unraid-array-serial/main/scripts/bootstrap.sh | bash -s -- --update-only
+```
+
+Der Update-Modus:
+
+- Lädt und prüft die aktuellen Skripte und Udev-Regeln.
+- Aktualisiert veraltete und ergänzt fehlende Programmdateien.
+- Lässt identische Dateien unverändert.
+- Überprüft alle bereitgestellten Programmdateien.
+- Erhält Array-Zuordnungen, Identity-Baseline, Pools und Shares.
+- Startet weder den Orchestrator noch eine Migration.
+- Lädt keine Udev-Regeln neu.
+- Erfordert keinen Array-Stopp oder sofortigen Neustart.
+
+Laufende Migrationen und Paritätssynchronisierungen müssen
+vorher abgeschlossen sein. Zusätzliche lokale Dateien bleiben erhalten.
+
+Aktualisierte Boot-Regeln werden beim nächsten regulären Neustart
+über die bestehende Boot-Integration wirksam.
+Festplattenwechsel und Migrationen bleiben separate Vorgänge.
+
+---
+
 ## Lizenz
 
 Dieses Projekt wird unter der **MIT-Lizenz** veröffentlicht.
@@ -435,29 +464,3 @@ Dieses Projekt wird unter der **MIT-Lizenz** veröffentlicht.
 Copyright © 2026 **topa-LE**
 
 Siehe [`LICENSE`](./LICENSE) für den vollständigen Lizenztext.
-
-## Updating an existing installation
-
-Run the following command as root on your Unraid server
-to synchronize the installed program files with GitHub:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/topa-LE/unraid-array-serial/main/scripts/bootstrap.sh | bash -s -- --update-only
-```
-
-The update-only mode:
-
-- Downloads and validates the current repository scripts and Udev rules.
-- Replaces outdated files and adds missing program files.
-- Leaves identical files untouched.
-- Verifies all deployed program files.
-- Preserves array assignments, identity baseline, pool and share configuration.
-- Does not execute the orchestrator, migrate disks or reload Udev rules.
-- Does not require an array stop or immediate reboot.
-
-Complete any pending migration or parity synchronization before updating.
-Additional local files are not removed.
-
-Updated boot-time rules take effect through the existing boot integration
-on the next normal reboot. Disk replacement and identity migration remain
-separate administrative operations.
