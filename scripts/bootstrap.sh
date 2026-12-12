@@ -8,6 +8,20 @@ set -euo pipefail
 REPO="topa-LE/unraid-array-serial"
 BRANCH="main"
 BASE="/boot/config/custom/array-serial"
+UPDATE_ONLY=0
+IDENTICAL=0
+UPDATED=0
+ADDED=0
+
+if [ "${1:-}" = "--update-only" ]; then
+    UPDATE_ONLY=1
+    shift
+    [ "$#" -eq 0 ] || {
+        echo "STOP: Unexpected update arguments."
+        exit 1
+    }
+fi
+
 TMP="$(mktemp -d /tmp/array-serial-bootstrap.XXXXXXXX)"
 
 DEPLOY_STARTED=0
@@ -42,6 +56,24 @@ fi
     echo "STOP: Unraid-Bootstick nicht gefunden."
     exit 1
 }
+
+if [ "$UPDATE_ONLY" -eq 1 ]; then
+    mountpoint -q /boot
+    [ -d "$BASE" ] && [ ! -L "$BASE" ]
+    [ -s "$BASE/unraid-orchestrator.sh" ]
+    [ -s "$BASE/identity-baseline.tsv" ]
+
+    for STATE in md-migration-resume.state combined-migration.state; do
+        if [ -e "$BASE/$STATE" ] || [ -L "$BASE/$STATE" ]; then
+            echo "STOP: Pending migration: $STATE"
+            exit 1
+        fi
+    done
+
+    [ "$(awk -F= '$1=="mdResync"{print $2}' /proc/mdstat)" = "0" ]
+
+    echo "===== UPDATE ONLY ====="
+fi
 
 echo "===== GITHUB-ARCHIV HERUNTERLADEN ====="
 
@@ -96,6 +128,11 @@ for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
     [ -f "$FILE" ] || continue
     NAME="${FILE##*/}"
 
+    if [ -e "$BASE/$NAME" ] && [ ! -f "$BASE/$NAME" ]; then
+        echo "STOP: Invalid target: $NAME"
+        exit 1
+    fi
+
     if [ -L "$BASE/$NAME" ]; then
         echo "STOP: Symlink im Projektverzeichnis: $NAME"
         exit 1
@@ -139,6 +176,21 @@ for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
     [ -f "$FILE" ] || continue
 
     NAME="${FILE##*/}"
+    if [ "$UPDATE_ONLY" -eq 1 ]; then
+        if cmp -s "$FILE" "$BASE/$NAME"; then
+            IDENTICAL=$((IDENTICAL+1))
+            continue
+        fi
+
+        if [ -e "$BASE/$NAME" ]; then
+            UPDATED=$((UPDATED+1))
+            echo "[UPDATE] $NAME"
+        else
+            ADDED=$((ADDED+1))
+            echo "[NEW] $NAME"
+        fi
+    fi
+
     STAGED="$BASE/.${NAME}.bootstrap.$$"
 
     cp -- "$FILE" "$STAGED"
@@ -149,6 +201,25 @@ for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
 
     mv -f -- "$STAGED" "$BASE/$NAME"
 done
+
+if [ "$UPDATE_ONLY" -eq 1 ]; then
+    for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
+        [ -f "$FILE" ] || continue
+        cmp -s "$FILE" "$BASE/${FILE##*/}"
+    done
+
+    sync
+    DEPLOY_COMPLETE=1
+
+    echo "===== UPDATE RESULT ====="
+    echo "Identical: $IDENTICAL"
+    echo "Updated:   $UPDATED"
+    echo "Added:     $ADDED"
+    echo "[PASS] Persistent program files verified"
+    echo "[PASS] Orchestrator skipped"
+    echo "[PASS] No migration or reboot"
+    exit 0
+fi
 
 DEPLOY_COMPLETE=1
 

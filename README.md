@@ -435,3 +435,29 @@ Dieses Projekt wird unter der **MIT-Lizenz** veröffentlicht.
 Copyright © 2026 **topa-LE**
 
 Siehe [`LICENSE`](./LICENSE) für den vollständigen Lizenztext.
+
+## Updating an existing installation
+
+Run the following command as root on your Unraid server
+to synchronize the installed program files with GitHub:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/topa-LE/unraid-array-serial/main/scripts/bootstrap.sh | bash -s -- --update-only
+```
+
+The update-only mode:
+
+- Downloads and validates the current repository scripts and Udev rules.
+- Replaces outdated files and adds missing program files.
+- Leaves identical files untouched.
+- Verifies all deployed program files.
+- Preserves array assignments, identity baseline, pool and share configuration.
+- Does not execute the orchestrator, migrate disks or reload Udev rules.
+- Does not require an array stop or immediate reboot.
+
+Complete any pending migration or parity synchronization before updating.
+Additional local files are not removed.
+
+Updated boot-time rules take effect through the existing boot integration
+on the next normal reboot. Disk replacement and identity migration remain
+separate administrative operations.
