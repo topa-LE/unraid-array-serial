@@ -2,3 +2,9 @@
 *.tmp
 *.swp
 .DS_Store
+
+*.bak
+
+*.pre-*
+
+*.old

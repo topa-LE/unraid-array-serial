@@ -49,7 +49,7 @@ PARENT_DEV="/dev/$PARENT"
 [ -b "$PARENT_DEV" ] || exit 1
 
 IDENTITY="$(
-    timeout 20 /bin/bash "$SERIAL_ID" "$PARENT_DEV" 2>/dev/null
+    timeout 20 /bin/bash "$SERIAL_ID" --no-cache "$PARENT_DEV" 2>/dev/null
 )" || exit 1
 
 SOURCE="$(

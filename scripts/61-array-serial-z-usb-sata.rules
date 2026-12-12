@@ -1,0 +1,9 @@
+# topa-LE Unraid Array Serial
+# USB-SATA-Identitaet nach der systemweiten Regel 60.
+#
+# Ausschliesslich USB-Blockgeraete.
+# Die Hardwarekennung wird durch den vorhandenen
+# Baseline-autorisierten Resolver ermittelt.
+# Ohne erfolgreiche Autorisierung keine Projekt-ID.
+
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*[!0-9]", SUBSYSTEMS=="usb", IMPORT{program}="/bin/bash /boot/config/custom/array-serial/udev-authorized-id.sh /dev/%k"

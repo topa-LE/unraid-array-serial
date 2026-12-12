@@ -1367,6 +1367,24 @@ phase_b_rollback() {
         return "$RC"
     }
 
+    # Never restore persistent MD metadata while MD is active.
+    local ROLLBACK_MD_STATE=""
+    local ROLLBACK_MD_RESYNC=""
+
+    ROLLBACK_MD_STATE="$(awk -F= '$1 == "mdState" {print $2}' /proc/mdstat)" || ROLLBACK_MD_STATE=""
+    ROLLBACK_MD_RESYNC="$(awk -F= '$1 == "mdResync" {print $2}' /proc/mdstat)" || ROLLBACK_MD_RESYNC=""
+
+    if [ "$ROLLBACK_MD_STATE" != "STOPPED" ] ||
+       [ "$ROLLBACK_MD_RESYNC" != "0" ]; then
+        echo "ROLLBACK BLOCKED: MD is not safely stopped."
+        echo "MD state: ${ROLLBACK_MD_STATE:-UNKNOWN}"
+        echo "MD resync: ${ROLLBACK_MD_RESYNC:-UNKNOWN}"
+        echo "Original backup: $ORIGINAL"
+        echo "Resume state: $RESUME_STATE"
+        echo "Manual recovery required before another migration."
+        return "$RC"
+    fi
+
     rm -f "$RESTORE_TMP"
 
     cp -p "$ORIGINAL" "$RESTORE_TMP" || {
@@ -1881,6 +1899,27 @@ EOF
 
     phase_b_nachpruefen "$MANIFEST" ||
         fehler "Phase-B-Nachpruefung fehlgeschlagen."
+
+    # Return the MD runtime to Unraid before completing migration.
+    echo "===== PHASE B - MD RUNTIME HANDOVER ====="
+
+    local FINALIZE_MODULE
+    FINALIZE_MODULE="$(dirname "${BASH_SOURCE[0]}")/md-migration-finalize.sh"
+
+    [ -r "$FINALIZE_MODULE" ] ||
+        fehler "MD finalization module missing."
+
+    # shellcheck source=/dev/null
+    source "$FINALIZE_MODULE" ||
+        fehler "MD finalization module could not be loaded."
+
+    md_finalize ||
+        fehler "Safe MD runtime handover failed."
+
+    [ -s /boot/config/super.dat ] ||
+        fehler "Persisted super.dat missing after MD stop."
+
+    echo "OK: MD runtime stopped for regular Unraid startup."
 
     echo
     echo "===== PHASE B – NEUE PERSISTENZ SICHERN ====="

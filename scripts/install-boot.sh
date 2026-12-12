@@ -17,6 +17,8 @@ REGEL_59_QUELLE="$QUELLE/59-array-serial.rules"
 REGEL_59_ZIEL="/etc/udev/rules.d/59-array-serial.rules"
 REGEL_61_QUELLE="$QUELLE/61-array-serial-nvme.rules"
 REGEL_61_ZIEL="/etc/udev/rules.d/61-array-serial-nvme.rules"
+REGEL_USB_QUELLE="$QUELLE/61-array-serial-z-usb-sata.rules"
+REGEL_USB_ZIEL="/etc/udev/rules.d/61-array-serial-z-usb-sata.rules"
 REGEL_62_QUELLE="$QUELLE/62-array-serial-partitions.rules"
 REGEL_62_ZIEL="/etc/udev/rules.d/62-array-serial-partitions.rules"
 REGEL_63_QUELLE="$QUELLE/63-array-serial-nvme-links.rules"
@@ -43,6 +45,7 @@ for DATEI in \
     "$QUELLE/detect-transport.sh" \
     "$REGEL_59_QUELLE" \
     "$REGEL_61_QUELLE" \
+    "$REGEL_USB_QUELLE" \
     "$REGEL_62_QUELLE" \
     "$REGEL_63_QUELLE"
 do
@@ -71,7 +74,7 @@ fi
 # deshalb nicht scheitern; die Regel wurde bereits im Repository
 # statisch validiert.
 if udevadm help 2>&1 | grep -qE '(^|[[:space:]])verify([[:space:]]|$)'; then
-    for REGEL in "$REGEL_59_QUELLE" "$REGEL_61_QUELLE" "$REGEL_62_QUELLE" "$REGEL_63_QUELLE"; do
+    for REGEL in "$REGEL_59_QUELLE" "$REGEL_61_QUELLE" "$REGEL_USB_QUELLE" "$REGEL_62_QUELLE" "$REGEL_63_QUELLE"; do
         if ! udevadm verify "$REGEL" >/dev/null 2>&1; then
             echo "STOP: Udev-Regelpruefung fehlgeschlagen: $REGEL"
             exit 1
@@ -98,9 +101,33 @@ fi
 echo "Identity-Baseline: GUELTIG"
 echo
 
+# Sicherheitsgrenze: Vor der Installation oder dem Neuladen von
+# Udev-Regeln muessen bestehende Array-/Pool-Zuweisungen bereits
+# vollstaendig zu den Projektkennungen passen.
+# Eine Baseline allein ist keine Aktivierungsfreigabe.
+echo "===== AKTIVIERUNGS-PREFLIGHT VOR UDEV-AENDERUNGEN ====="
+
+if /bin/bash "$QUELLE/activation-preflight.sh"; then
+    echo "Aktivierungs-Preflight: OK"
+else
+    echo "Aktivierungs-Preflight nicht bestanden."
+    echo "Pruefe ausschliesslich die sichere New-Server-Ausnahme."
+
+    if /bin/bash "$QUELLE/install-new-server.sh" --preview; then
+        echo "New-Server-Preflight: OK"
+        echo "Zuweisungsfreier Erstinstallationszustand bestaetigt."
+    else
+        echo "STOP: Weder Aktivierungs- noch New-Server-Preflight bestanden." >&2
+        echo "Keine Udev-Regeln installiert oder neu geladen." >&2
+        exit 1
+    fi
+fi
+echo
+
 for PAAR in \
     "$REGEL_59_QUELLE|$REGEL_59_ZIEL" \
     "$REGEL_61_QUELLE|$REGEL_61_ZIEL" \
+    "$REGEL_USB_QUELLE|$REGEL_USB_ZIEL" \
     "$REGEL_62_QUELLE|$REGEL_62_ZIEL" \
     "$REGEL_63_QUELLE|$REGEL_63_ZIEL"
 do

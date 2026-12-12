@@ -19,7 +19,16 @@
 
 set -euo pipefail
 
-DISK="${1:-}"
+NO_CACHE=0
+
+if [ "${1:-}" = "--no-cache" ]; then
+    NO_CACHE=1
+    shift
+fi
+
+[ "$#" -eq 1 ] || exit 1
+
+DISK="$1"
 
 if [[ ! "$DISK" =~ ^/dev/(sd[a-z]+|hd[a-z]+|nvme[0-9]+n[0-9]+|vd[a-z]+)$ ]] ||
    [ ! -b "$DISK" ]; then
@@ -45,7 +54,9 @@ IDENTITY_CACHE="/boot/config/custom/array-serial/identity-cache.tsv"
 #
 # Nur ein eindeutiger, sicher passender Cache-Eintrag wird akzeptiert.
 # Ohne Treffer geht die normale Hardware-Erkennung unveraendert weiter.
-if [ -r "$CACHE_RESOLVER" ] && [ -r "$IDENTITY_CACHE" ]; then
+if [ "$NO_CACHE" -eq 0 ] &&
+   [ -r "$CACHE_RESOLVER" ] &&
+   [ -r "$IDENTITY_CACHE" ]; then
     if CACHE_ID="$(bash "$CACHE_RESOLVER" "$DISK" "$IDENTITY_CACHE" 2>/dev/null)"; then
         printf 'IDENTITY_SOURCE=CACHE\n'
         printf '%s\n' "$CACHE_ID"
@@ -97,7 +108,7 @@ HARDWARE_ID="$(
 case "$TRANSPORT" in
     USB1|USB2|USB3|USB)
         IDENTITY_SOURCE="USB_SAT"
-        KENNUNG="${HARDWARE_ID}-${TRANSPORT}"
+        KENNUNG="${HARDWARE_ID}-USB"
         ;;
     NVME)
         IDENTITY_SOURCE="NVME"

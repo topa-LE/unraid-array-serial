@@ -273,6 +273,21 @@ rollback()
 }
 
 echo
+# POOL_RUNTIME_GATE
+# Persistent pool assignments must not change while MD is active.
+MD_STATE="$(awk -F= '$1 == "mdState" {print $2}' /proc/mdstat)" || exit 1
+MD_RESYNC="$(awk -F= '$1 == "mdResync" {print $2}' /proc/mdstat)" || exit 1
+
+if [ "$MD_STATE" != "STOPPED" ] ||
+   [ "$MD_RESYNC" != "0" ]; then
+    echo "STOP: Pool migration requires stopped MD."
+    echo "MD state: ${MD_STATE:-UNKNOWN}"
+    echo "MD resync: ${MD_RESYNC:-UNKNOWN}"
+    exit 1
+fi
+
+echo "OK: MD stopped, no active parity operation."
+
 echo "===== WRITE-PHASE ====="
 
 for ((I=0; I<COUNT; I++)); do

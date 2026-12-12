@@ -38,6 +38,25 @@ if [ "$MODE" = "apply" ]; then
 else
     PLAN_FILE="${POOL_MIGRATION_PLAN_FILE:-}"
 fi
+# Optional complete identity export for migration preparation.
+IDENTITY_EXPORT="${POOL_IDENTITY_EXPORT_FILE:-}"
+
+if [ -n "$IDENTITY_EXPORT" ]; then
+    [ "$MODE" = "preview" ] || {
+        echo "STOP: Identity export requires preview mode."
+        exit 1
+    }
+
+    [ ! -e "$IDENTITY_EXPORT" ] || {
+        echo "STOP: Identity export destination already exists."
+        exit 1
+    }
+
+    [ "$IDENTITY_EXPORT" != "$PLAN_FILE" ] || exit 1
+
+    (umask 077; set -o noclobber; : > "$IDENTITY_EXPORT") || exit 1
+fi
+
 if [ -n "$PLAN_FILE" ]; then
     : > "$PLAN_FILE" || exit 1
 fi
@@ -184,6 +203,20 @@ for CFG in "$POOL_DIR"/*.cfg; do
         echo "Quelle:      $MATCH_SOURCE"
         echo "Serial:      $MATCH_SHORT"
         echo "Neue ID:     $MATCH_NEW"
+
+        if [ -n "$IDENTITY_EXPORT" ]; then
+            case "$MATCH_SOURCE" in
+                ATA|NVME|USB_SAT) ;;
+                *)
+                    echo "STOP: Unsupported pool identity source."
+                    exit 1
+                    ;;
+            esac
+
+            printf '%s\t%s\t%s\n' \
+                "$MATCH_SHORT" "$MATCH_SOURCE" "$MATCH_NEW" \
+                >> "$IDENTITY_EXPORT" || exit 1
+        fi
 
         if [ "$ALT" = "$MATCH_NEW" ]; then
             echo "Status:      BEREITS_SAUBER"

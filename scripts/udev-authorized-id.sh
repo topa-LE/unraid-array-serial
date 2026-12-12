@@ -22,7 +22,7 @@ GERAET="${1:-}"
 
 AUSGABE="$(
     timeout "$TIMEOUT" \
-        /bin/bash "$SERIAL_ID" "$GERAET" \
+        /bin/bash "$SERIAL_ID" --no-cache "$GERAET" \
         2>/dev/null
 )" || exit 1
 
@@ -76,4 +76,5 @@ then
     exit 1
 fi
 
+printf 'TOPA_ARRAY_SERIAL_AUTHORIZED=1\n'
 printf '%s\n' "$AUSGABE"

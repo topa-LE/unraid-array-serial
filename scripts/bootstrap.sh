@@ -70,7 +70,7 @@ echo "===== PROJEKTDATEIEN PRUEFEN ====="
     exit 1
 }
 
-for FILE in "$SOURCE"/*; do
+for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
     [ -f "$FILE" ] || continue
 
     case "$FILE" in
@@ -92,7 +92,7 @@ fi
 
 mkdir -p "$BASE"
 
-for FILE in "$SOURCE"/*; do
+for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
     [ -f "$FILE" ] || continue
     NAME="${FILE##*/}"
 
@@ -105,7 +105,7 @@ done
 BACKUP="$TMP/backup"
 mkdir -p "$BACKUP"
 
-for FILE in "$SOURCE"/*; do
+for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
     [ -f "$FILE" ] || continue
     NAME="${FILE##*/}"
 
@@ -117,7 +117,7 @@ done
 restore_files() {
     echo "STOP: Bereitstellung fehlgeschlagen – Wiederherstellung."
 
-    for FILE in "$SOURCE"/*; do
+    for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
         [ -f "$FILE" ] || continue
         NAME="${FILE##*/}"
 
@@ -135,7 +135,7 @@ restore_files() {
 
 DEPLOY_STARTED=1
 
-for FILE in "$SOURCE"/*; do
+for FILE in "$SOURCE"/*.sh "$SOURCE"/*.rules; do
     [ -f "$FILE" ] || continue
 
     NAME="${FILE##*/}"
